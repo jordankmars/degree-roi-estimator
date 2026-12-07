@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+Most-Recent-Cohorts-Field-of-Study.csv
+outputs/train.log
