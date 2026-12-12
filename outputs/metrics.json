@@ -1,0 +1,963 @@
+{
+ "data": {
+  "rows": 223587,
+  "has_debt": 44390,
+  "has_earn": 52862,
+  "usable": 38559,
+  "labelled": 58693,
+  "groups_usable": 3644,
+  "risk_rate": 0.24105915609844653,
+  "cutoff": 0.6004896888477818,
+  "inst_match": 0.9643360302700962,
+  "n_features_raw": 48
+ },
+ "split": {
+  "train_usable": 30070,
+  "train_debt_rows": 34643,
+  "train_earn_rows": 41577,
+  "train_groups": 2915,
+  "test": 8489,
+  "test_groups": 729,
+  "train_risk": 0.2423678084469571,
+  "test_risk": 0.23642360702085052,
+  "n_columns": 231
+ },
+ "tuning": {
+  "clf": {
+   "params": {
+    "min_samples_leaf": 20,
+    "max_leaf_nodes": 31,
+    "max_iter": 300,
+    "max_features": 0.8,
+    "learning_rate": 0.04,
+    "l2_regularization": 5.0
+   },
+   "cv_best": 0.8013168399869357,
+   "cv_range": [
+    0.7937213979091662,
+    0.8013168399869357
+   ]
+  },
+  "reg": {
+   "params": {
+    "min_samples_leaf": 80,
+    "max_leaf_nodes": 31,
+    "max_iter": 500,
+    "max_features": 0.5,
+    "learning_rate": 0.07,
+    "l2_regularization": 1.0
+   },
+   "cv_best": -0.2880403064457028,
+   "cv_range": [
+    -0.29566307754098337,
+    -0.2880403064457028
+   ]
+  },
+  "debt": {
+   "params": {
+    "min_samples_leaf": 80,
+    "max_leaf_nodes": 31,
+    "max_iter": 500,
+    "max_features": 0.5,
+    "learning_rate": 0.07,
+    "l2_regularization": 1.0
+   },
+   "cv_best": -0.2548251493967081,
+   "cv_range": [
+    -0.26215606994622265,
+    -0.2548251493967081
+   ]
+  },
+  "earn": {
+   "params": {
+    "min_samples_leaf": 80,
+    "max_leaf_nodes": 31,
+    "max_iter": 500,
+    "max_features": 0.5,
+    "learning_rate": 0.07,
+    "l2_regularization": 1.0
+   },
+   "cv_best": -0.17097505883977693,
+   "cv_range": [
+    -0.17699747744631486,
+    -0.17097505883977693
+   ]
+  },
+  "ridge_alpha": 100,
+  "logit_C": 0.01,
+  "ridge_cv_rmse": 0.3155105004195438,
+  "logit_cv_ap": 0.76832181265024
+ },
+ "oof_train": {
+  "HGB direct": {
+   "ap": 0.8034857380755931,
+   "auc": 0.9204924514327129,
+   "f1_threshold": 0.3136240748705284
+  },
+  "HGB decomposed": {
+   "ap": 0.8006461068795336,
+   "auc": 0.9177642952564955,
+   "f1_threshold": 0.3623947152384428
+  },
+  "Ensemble": {
+   "ap": 0.8105878571389026,
+   "auc": 0.9235060651229556,
+   "f1_threshold": 0.33350830636872475,
+   "r2": 0.7449000120741911
+  }
+ },
+ "test_reg": {
+  "Naive median": {
+   "rmse": 0.5391973270420358,
+   "r2": -0.00015473390157372258,
+   "mae_ratio": 0.20738812623727942,
+   "rmse_ci": [
+    0.5164238384447694,
+    0.564638926143124
+   ],
+   "r2_ci": [
+    -0.00435448970321251,
+    -2.425313251536168e-06
+   ],
+   "w_r2": -0.03645044446435386
+  },
+  "Peer benchmark only": {
+   "rmse": 0.34455712659200327,
+   "r2": 0.5915920309367397,
+   "mae_ratio": 0.13482909408582736,
+   "rmse_ci": [
+    0.3294963067015853,
+    0.35959567126065456
+   ],
+   "r2_ci": [
+    0.5658203589933656,
+    0.6186803793881268
+   ],
+   "w_r2": 0.6151598609847955
+  },
+  "Ridge regression": {
+   "rmse": 0.31163905369663025,
+   "r2": 0.6659007601523708,
+   "mae_ratio": 0.1194794983353264,
+   "rmse_ci": [
+    0.29658899800384453,
+    0.326141810581167
+   ],
+   "r2_ci": [
+    0.6383331651018763,
+    0.6945600798459965
+   ],
+   "w_r2": 0.7015419456386043
+  },
+  "HGB direct": {
+   "rmse": 0.27934647690261777,
+   "r2": 0.7315532623130887,
+   "mae_ratio": 0.10707987453901198,
+   "rmse_ci": [
+    0.2694168838334878,
+    0.2889567746040193
+   ],
+   "r2_ci": [
+    0.7066048959684713,
+    0.7565514836919888
+   ],
+   "w_r2": 0.7846643262665554
+  },
+  "HGB decomposed": {
+   "rmse": 0.27835803922933394,
+   "r2": 0.7334496415195564,
+   "mae_ratio": 0.10551381759052529,
+   "rmse_ci": [
+    0.2681510525042286,
+    0.2887332783062807
+   ],
+   "r2_ci": [
+    0.7069679738646363,
+    0.76088466366212
+   ],
+   "w_r2": 0.7938924966982733
+  },
+  "Ensemble": {
+   "rmse": 0.2756493518140149,
+   "r2": 0.7386119765020829,
+   "mae_ratio": 0.10504370833807262,
+   "rmse_ci": [
+    0.2654826631152468,
+    0.28545979249271936
+   ],
+   "r2_ci": [
+    0.7135476204120393,
+    0.7642485536961027
+   ],
+   "w_r2": 0.7950006787251263
+  }
+ },
+ "test_clf": {
+  "No skill": {
+   "auc": 0.5,
+   "ap": 0.23642360702085052,
+   "p_top10": 0.23642360702085052,
+   "brier": 0.18052748506410096
+  },
+  "Peer benchmark only": {
+   "auc": 0.8761366995829315,
+   "ap": 0.7126568790589628,
+   "p_top10": 0.8313679245283019,
+   "brier": 0.1134938822642195,
+   "auc_ci": [
+    0.8656015784414597,
+    0.8870637959966041
+   ],
+   "ap_ci": [
+    0.6877317669689641,
+    0.7387432885111026
+   ],
+   "w_ap": 0.7076179166481933,
+   "threshold": 0.5,
+   "precision": 0.7484615384615385,
+   "recall": 0.48480318883906326,
+   "f1": 0.5884487450861808,
+   "accuracy": 0.8396748733655318,
+   "cm": [
+    [
+     6155,
+     327
+    ],
+    [
+     1034,
+     973
+    ]
+   ]
+  },
+  "Logistic regression": {
+   "auc": 0.908288285047382,
+   "ap": 0.7644812844615412,
+   "p_top10": 0.8596698113207547,
+   "brier": 0.10042465203060254,
+   "auc_ci": [
+    0.8966582214478851,
+    0.9188810228539126
+   ],
+   "ap_ci": [
+    0.7355175365060145,
+    0.7916810004635756
+   ],
+   "w_ap": 0.7763259982703009,
+   "threshold": 0.5,
+   "precision": 0.7551413881748072,
+   "recall": 0.5854509217737918,
+   "f1": 0.6595565534661801,
+   "accuracy": 0.8571092001413594,
+   "cm": [
+    [
+     6101,
+     381
+    ],
+    [
+     832,
+     1175
+    ]
+   ]
+  },
+  "HGB direct": {
+   "auc": 0.9215445723983339,
+   "ap": 0.7921005721832944,
+   "p_top10": 0.8797169811320755,
+   "brier": 0.09387642779188732,
+   "auc_ci": [
+    0.913069786623052,
+    0.9316499481909984
+   ],
+   "ap_ci": [
+    0.764506486739471,
+    0.8213041991539419
+   ],
+   "w_ap": 0.809464090931371,
+   "threshold": 0.3136240748705284,
+   "precision": 0.6777188328912467,
+   "recall": 0.7638266068759342,
+   "f1": 0.7182009838369642,
+   "accuracy": 0.8582871951937802,
+   "cm": [
+    [
+     5753,
+     729
+    ],
+    [
+     474,
+     1533
+    ]
+   ]
+  },
+  "HGB decomposed": {
+   "auc": 0.9177539980017485,
+   "ap": 0.7919939006577869,
+   "p_top10": 0.8797169811320755,
+   "brier": 0.09474230615725554,
+   "auc_ci": [
+    0.9084097452637728,
+    0.9290629865975268
+   ],
+   "ap_ci": [
+    0.7675749479208377,
+    0.8186270509907817
+   ],
+   "w_ap": 0.8234779967550183,
+   "threshold": 0.3623947152384428,
+   "precision": 0.6865261228230981,
+   "recall": 0.7463876432486298,
+   "f1": 0.7152064931964669,
+   "accuracy": 0.8594651902462009,
+   "cm": [
+    [
+     5798,
+     684
+    ],
+    [
+     509,
+     1498
+    ]
+   ]
+  },
+  "Ensemble": {
+   "auc": 0.9233896265877206,
+   "ap": 0.7997084007100465,
+   "p_top10": 0.8797169811320755,
+   "brier": 0.09234195790621667,
+   "auc_ci": [
+    0.9148116938014685,
+    0.933990498158697
+   ],
+   "ap_ci": [
+    0.7741467622852589,
+    0.8262048501233803
+   ],
+   "w_ap": 0.826850006752095,
+   "threshold": 0.33350830636872475,
+   "precision": 0.6857777777777778,
+   "recall": 0.7688091679123069,
+   "f1": 0.7249236551562133,
+   "accuracy": 0.8620567793615267,
+   "cm": [
+    [
+     5775,
+     707
+    ],
+    [
+     464,
+     1543
+    ]
+   ]
+  }
+ },
+ "test_heads": {
+  "log_debt_r2": 0.8438310004024134,
+  "log_earn_r2": 0.8496395881657939,
+  "debt_mape": 0.1283697613819701,
+  "earn_mape": 0.07962528316798778
+ },
+ "ablation": {
+  "All features": {
+   "n_cols": 231,
+   "r2": 0.7315532623130887,
+   "auc": 0.9215445723983339,
+   "ap": 0.7921005721832944
+  },
+  "No peer benchmark": {
+   "n_cols": 224,
+   "r2": 0.626817625967411,
+   "auc": 0.9003227211393876,
+   "ap": 0.738034899782498
+  },
+  "No institution features": {
+   "n_cols": 71,
+   "r2": 0.6708849672935466,
+   "auc": 0.9016346597461184,
+   "ap": 0.7610023325537814
+  },
+  "Program basics only": {
+   "n_cols": 64,
+   "r2": 0.5747347973843426,
+   "auc": 0.8796477832061712,
+   "ap": 0.7099070570692404
+  },
+  "Random row split (leaky)": {
+   "r2": 0.7881306042468708,
+   "auc": 0.9373448156503459,
+   "ap": 0.8453497735301998,
+   "test_rows_with_twin_in_train": 0.17453319502074688
+  }
+ },
+ "duplicates": {
+  "rows": 7223,
+  "share": 0.1873233227002775
+ },
+ "by_credential": {
+  "Undergraduate Certificate or Diploma": {
+   "n": 777,
+   "risk": 0.021879021879021878,
+   "pred": 0.0222307954399752,
+   "mae_log": 0.24256830037997182,
+   "auc": 0.9130804953560372,
+   "ap": 0.32140978106532636
+  },
+  "Associate's Degree": {
+   "n": 844,
+   "risk": 0.023696682464454975,
+   "pred": 0.05636004188009918,
+   "mae_log": 0.2255858076430431,
+   "auc": 0.8996966019417476,
+   "ap": 0.21235563287042428
+  },
+  "Bachelor's Degree": {
+   "n": 4913,
+   "risk": 0.19947079177691837,
+   "pred": 0.19268946491806233,
+   "mae_log": 0.1731497246850686,
+   "auc": 0.9009135156732412,
+   "ap": 0.6787694378881395
+  },
+  "Master's Degree": {
+   "n": 1525,
+   "risk": 0.4360655737704918,
+   "pred": 0.42882222333289677,
+   "mae_log": 0.2510092518132915,
+   "auc": 0.8676534359153698,
+   "ap": 0.8341973368669706
+  },
+  "Doctoral Degree": {
+   "n": 177,
+   "risk": 0.7570621468926554,
+   "pred": 0.7612865765226958,
+   "mae_log": 0.26527086657497306,
+   "auc": 0.8861506421381465,
+   "ap": 0.9631876828928876
+  },
+  "First Professional Degree": {
+   "n": 175,
+   "risk": 0.8914285714285715,
+   "pred": 0.9404493800644512,
+   "mae_log": 0.25158834583779816,
+   "auc": 0.9645748987854251,
+   "ap": 0.9956633669995583
+  },
+  "Graduate/Professional Certificate": {
+   "n": 71,
+   "risk": 0.4788732394366197,
+   "pred": 0.372499327302754,
+   "mae_log": 0.44898023574567486,
+   "auc": 0.8942766295707472,
+   "ap": 0.880595486668928
+  }
+ },
+ "by_size": {
+  "small": {
+   "n": 2754,
+   "r2": 0.612718272164436,
+   "ap": 0.7564262820468395,
+   "median_completers": 37.0
+  },
+  "medium": {
+   "n": 2753,
+   "r2": 0.7032127137945785,
+   "ap": 0.7771668145076829,
+   "median_completers": 88.0
+  },
+  "large": {
+   "n": 2753,
+   "r2": 0.8094348646170365,
+   "ap": 0.8404016411265716,
+   "median_completers": 250.0
+  }
+ },
+ "errors": {
+  "fp_by_cred": {
+   "Bachelor's Degree": 390,
+   "Master's Degree": 238,
+   "Associate's Degree": 28,
+   "Doctoral Degree": 24,
+   "First Professional Degree": 19,
+   "Graduate/Professional Certificate": 7,
+   "Undergraduate Certificate or Diploma": 1
+  },
+  "fn_by_cred": {
+   "Bachelor's Degree": 323,
+   "Master's Degree": 99,
+   "Undergraduate Certificate or Diploma": 17,
+   "Associate's Degree": 14,
+   "Graduate/Professional Certificate": 5,
+   "Doctoral Degree": 5,
+   "Post-baccalaureate Certificate": 1
+  },
+  "fp_top": [
+   {
+    "INSTNM": "St. John's University-New York",
+    "CIPDESC": "Clinical, Counseling and Applied Psychology.",
+    "CRED": "Doctoral Degree",
+    "CONTROL": "Private, nonprofit",
+    "DEBT_ALL_STGP_EVAL_MDN": 54112.0,
+    "EARN_MDN_1YR": 102691.0,
+    "RATIO": 0.527,
+    "p": 0.969
+   },
+   {
+    "INSTNM": "University of Pittsburgh-Pittsburgh Campus",
+    "CIPDESC": "Pharmacy, Pharmaceutical Sciences, and Administration.",
+    "CRED": "First Professional Degree",
+    "CONTROL": "Public",
+    "DEBT_ALL_STGP_EVAL_MDN": 41000.0,
+    "EARN_MDN_1YR": 80388.0,
+    "RATIO": 0.51,
+    "p": 0.969
+   },
+   {
+    "INSTNM": "Herzing University-New Orleans",
+    "CIPDESC": "Criminal Justice and Corrections.",
+    "CRED": "Bachelor's Degree",
+    "CONTROL": "Private, nonprofit",
+    "DEBT_ALL_STGP_EVAL_MDN": 33173.0,
+    "EARN_MDN_1YR": 72135.0,
+    "RATIO": 0.46,
+    "p": 0.967
+   },
+   {
+    "INSTNM": "Herzing University-Atlanta",
+    "CIPDESC": "Criminal Justice and Corrections.",
+    "CRED": "Bachelor's Degree",
+    "CONTROL": "Private, nonprofit",
+    "DEBT_ALL_STGP_EVAL_MDN": 33173.0,
+    "EARN_MDN_1YR": 72135.0,
+    "RATIO": 0.46,
+    "p": 0.963
+   },
+   {
+    "INSTNM": "Harvard University",
+    "CIPDESC": "Law.",
+    "CRED": "First Professional Degree",
+    "CONTROL": "Private, nonprofit",
+    "DEBT_ALL_STGP_EVAL_MDN": 61500.0,
+    "EARN_MDN_1YR": 215131.0,
+    "RATIO": 0.286,
+    "p": 0.962
+   },
+   {
+    "INSTNM": "Carroll University",
+    "CIPDESC": "Rehabilitation and Therapeutic Professions.",
+    "CRED": "First Professional Degree",
+    "CONTROL": "Private, nonprofit",
+    "DEBT_ALL_STGP_EVAL_MDN": 41000.0,
+    "EARN_MDN_1YR": 80868.0,
+    "RATIO": 0.507,
+    "p": 0.961
+   },
+   {
+    "INSTNM": "Herzing University-Orlando",
+    "CIPDESC": "Criminal Justice and Corrections.",
+    "CRED": "Bachelor's Degree",
+    "CONTROL": "Private, nonprofit",
+    "DEBT_ALL_STGP_EVAL_MDN": 33173.0,
+    "EARN_MDN_1YR": 72135.0,
+    "RATIO": 0.46,
+    "p": 0.958
+   },
+   {
+    "INSTNM": "Harvard University",
+    "CIPDESC": "Ecology, Evolution, Systematics, and Population Biology.",
+    "CRED": "Master's Degree",
+    "CONTROL": "Private, nonprofit",
+    "DEBT_ALL_STGP_EVAL_MDN": 59147.0,
+    "EARN_MDN_1YR": 180858.0,
+    "RATIO": 0.327,
+    "p": 0.951
+   }
+  ],
+  "fn_top": [
+   {
+    "INSTNM": "University of Southern California",
+    "CIPDESC": "Teaching English or French as a Second or Foreign Language.",
+    "CRED": "Master's Degree",
+    "CONTROL": "Private, nonprofit",
+    "DEBT_ALL_STGP_EVAL_MDN": 73981.0,
+    "EARN_MDN_1YR": 52563.0,
+    "RATIO": 1.407,
+    "p": 0.3
+   },
+   {
+    "INSTNM": "DePaul University",
+    "CIPDESC": "Registered Nursing, Nursing Administration, Nursing Research and Clinical Nursing.",
+    "CRED": "Master's Degree",
+    "CONTROL": "Private, nonprofit",
+    "DEBT_ALL_STGP_EVAL_MDN": 100315.0,
+    "EARN_MDN_1YR": 83170.0,
+    "RATIO": 1.206,
+    "p": 0.169
+   },
+   {
+    "INSTNM": "Union University",
+    "CIPDESC": "Education, General.",
+    "CRED": "Master's Degree",
+    "CONTROL": "Private, nonprofit",
+    "DEBT_ALL_STGP_EVAL_MDN": 55600.0,
+    "EARN_MDN_1YR": 50272.0,
+    "RATIO": 1.106,
+    "p": 0.306
+   },
+   {
+    "INSTNM": "University of Notre Dame",
+    "CIPDESC": "Health/Medical Preparatory Programs.",
+    "CRED": "Bachelor's Degree",
+    "CONTROL": "Private, nonprofit",
+    "DEBT_ALL_STGP_EVAL_MDN": 20982.0,
+    "EARN_MDN_1YR": 19376.0,
+    "RATIO": 1.083,
+    "p": 0.039
+   },
+   {
+    "INSTNM": "Chapman University",
+    "CIPDESC": "Business Administration, Management and Operations.",
+    "CRED": "Master's Degree",
+    "CONTROL": "Private, nonprofit",
+    "DEBT_ALL_STGP_EVAL_MDN": 96504.0,
+    "EARN_MDN_1YR": 90106.0,
+    "RATIO": 1.071,
+    "p": 0.329
+   },
+   {
+    "INSTNM": "Georgia State University",
+    "CIPDESC": "General Sales, Merchandising and Related Marketing Operations.",
+    "CRED": "Bachelor's Degree",
+    "CONTROL": "Public",
+    "DEBT_ALL_STGP_EVAL_MDN": 26000.0,
+    "EARN_MDN_1YR": 24282.0,
+    "RATIO": 1.071,
+    "p": 0.04
+   },
+   {
+    "INSTNM": "Quinnipiac University",
+    "CIPDESC": "Entrepreneurial and Small Business Operations.",
+    "CRED": "Bachelor's Degree",
+    "CONTROL": "Private, nonprofit",
+    "DEBT_ALL_STGP_EVAL_MDN": 26500.0,
+    "EARN_MDN_1YR": 25043.0,
+    "RATIO": 1.058,
+    "p": 0.157
+   },
+   {
+    "INSTNM": "University of Southern California",
+    "CIPDESC": "Teacher Education and Professional Development, Specific Subject Areas.",
+    "CRED": "Master's Degree",
+    "CONTROL": "Private, nonprofit",
+    "DEBT_ALL_STGP_EVAL_MDN": 65410.0,
+    "EARN_MDN_1YR": 62342.0,
+    "RATIO": 1.049,
+    "p": 0.309
+   }
+  ],
+  "top_risk": [
+   {
+    "INSTNM": "New York Law School",
+    "CIPDESC": "Law.",
+    "CRED": "First Professional Degree",
+    "CONTROL": "Private, nonprofit",
+    "DEBT_ALL_STGP_EVAL_MDN": 130391.0,
+    "EARN_MDN_1YR": 81564.0,
+    "RATIO": 1.599,
+    "p": 0.997
+   },
+   {
+    "INSTNM": "University of Texas Southwestern Medical Center",
+    "CIPDESC": "Medicine.",
+    "CRED": "First Professional Degree",
+    "CONTROL": "Public",
+    "DEBT_ALL_STGP_EVAL_MDN": 162934.0,
+    "EARN_MDN_1YR": 66105.0,
+    "RATIO": 2.465,
+    "p": 0.997
+   },
+   {
+    "INSTNM": "St. Thomas University",
+    "CIPDESC": "Law.",
+    "CRED": "Doctoral Degree",
+    "CONTROL": "Private, nonprofit",
+    "DEBT_ALL_STGP_EVAL_MDN": 158207.0,
+    "EARN_MDN_1YR": 64322.0,
+    "RATIO": 2.46,
+    "p": 0.997
+   },
+   {
+    "INSTNM": "South Texas College of Law Houston",
+    "CIPDESC": "Law.",
+    "CRED": "First Professional Degree",
+    "CONTROL": "Private, nonprofit",
+    "DEBT_ALL_STGP_EVAL_MDN": 153711.0,
+    "EARN_MDN_1YR": 85930.0,
+    "RATIO": 1.789,
+    "p": 0.996
+   },
+   {
+    "INSTNM": "Universidad Central Del Caribe",
+    "CIPDESC": "Medicine.",
+    "CRED": "First Professional Degree",
+    "CONTROL": "Private, nonprofit",
+    "DEBT_ALL_STGP_EVAL_MDN": 223167.0,
+    "EARN_MDN_1YR": 56369.0,
+    "RATIO": 3.959,
+    "p": 0.996
+   },
+   {
+    "INSTNM": "New York Institute of Technology",
+    "CIPDESC": "Medicine.",
+    "CRED": "First Professional Degree",
+    "CONTROL": "Private, nonprofit",
+    "DEBT_ALL_STGP_EVAL_MDN": 307424.0,
+    "EARN_MDN_1YR": 67192.0,
+    "RATIO": 4.575,
+    "p": 0.996
+   },
+   {
+    "INSTNM": "University of Southern California",
+    "CIPDESC": "Medicine.",
+    "CRED": "First Professional Degree",
+    "CONTROL": "Private, nonprofit",
+    "DEBT_ALL_STGP_EVAL_MDN": 225644.0,
+    "EARN_MDN_1YR": 79316.0,
+    "RATIO": 2.845,
+    "p": 0.996
+   },
+   {
+    "INSTNM": "University of Southern California",
+    "CIPDESC": "Dentistry.",
+    "CRED": "First Professional Degree",
+    "CONTROL": "Private, nonprofit",
+    "DEBT_ALL_STGP_EVAL_MDN": 476329.0,
+    "EARN_MDN_1YR": 93656.0,
+    "RATIO": 5.086,
+    "p": 0.996
+   },
+   {
+    "INSTNM": "Charleston School of Law",
+    "CIPDESC": "Law.",
+    "CRED": "First Professional Degree",
+    "CONTROL": "Private, for-profit",
+    "DEBT_ALL_STGP_EVAL_MDN": 132332.0,
+    "EARN_MDN_1YR": 64448.0,
+    "RATIO": 2.053,
+    "p": 0.996
+   },
+   {
+    "INSTNM": "Hofstra University",
+    "CIPDESC": "Medicine.",
+    "CRED": "First Professional Degree",
+    "CONTROL": "Private, nonprofit",
+    "DEBT_ALL_STGP_EVAL_MDN": 136197.0,
+    "EARN_MDN_1YR": 79448.0,
+    "RATIO": 1.714,
+    "p": 0.996
+   }
+  ],
+  "low_risk": [
+   {
+    "INSTNM": "Northern Wyoming Community College District",
+    "CIPDESC": "Precision Metal Working.",
+    "CRED": "Undergraduate Certificate or Diploma",
+    "CONTROL": "Public",
+    "DEBT_ALL_STGP_EVAL_MDN": 5167.0,
+    "EARN_MDN_1YR": 55330.0,
+    "RATIO": 0.093,
+    "p": 0.0
+   },
+   {
+    "INSTNM": "Southcentral Kentucky Community and Technical College",
+    "CIPDESC": "Heavy/Industrial Equipment Maintenance Technologies/Technicians.",
+    "CRED": "Undergraduate Certificate or Diploma",
+    "CONTROL": "Public",
+    "DEBT_ALL_STGP_EVAL_MDN": 8065.0,
+    "EARN_MDN_1YR": 71760.0,
+    "RATIO": 0.112,
+    "p": 0.0
+   },
+   {
+    "INSTNM": "Shoreline College",
+    "CIPDESC": "Registered Nursing, Nursing Administration, Nursing Research and Clinical Nursing.",
+    "CRED": "Associate's Degree",
+    "CONTROL": "Public",
+    "DEBT_ALL_STGP_EVAL_MDN": 13000.0,
+    "EARN_MDN_1YR": 89406.0,
+    "RATIO": 0.145,
+    "p": 0.0
+   },
+   {
+    "INSTNM": "Southcentral Kentucky Community and Technical College",
+    "CIPDESC": "Electrical and Power Transmission Installers.",
+    "CRED": "Undergraduate Certificate or Diploma",
+    "CONTROL": "Public",
+    "DEBT_ALL_STGP_EVAL_MDN": 6914.0,
+    "EARN_MDN_1YR": 66293.0,
+    "RATIO": 0.104,
+    "p": 0.0
+   },
+   {
+    "INSTNM": "Northcentral Technical College",
+    "CIPDESC": "Precision Metal Working.",
+    "CRED": "Undergraduate Certificate or Diploma",
+    "CONTROL": "Public",
+    "DEBT_ALL_STGP_EVAL_MDN": 5125.0,
+    "EARN_MDN_1YR": 50390.0,
+    "RATIO": 0.102,
+    "p": 0.0
+   }
+  ]
+ },
+ "train_fit": {
+  "clf_ap_train": 0.9104910792009987,
+  "reg_r2_train": 0.8700199193579974
+ },
+ "shap_family": {
+  "Risk (classifier)": {
+   "Field of study": 0.12331718872856383,
+   "Credential level": 0.022948395679603547,
+   "Field x credential benchmark": 0.3861211443391256,
+   "Program size & delivery": 0.05982241090321163,
+   "Control & institution type": 0.03810679057353584,
+   "Borrowing & cost": 0.1240620375738768,
+   "Institutional resources": 0.043943353627603224,
+   "Student body & selectivity": 0.11771291067930224,
+   "Size & location": 0.08396576789517728
+  },
+  "Debt head": {
+   "Field of study": 0.04992787091455723,
+   "Credential level": 0.07576065928466898,
+   "Field x credential benchmark": 0.3864236700043039,
+   "Program size & delivery": 0.026737121249901002,
+   "Control & institution type": 0.08411544960044792,
+   "Borrowing & cost": 0.19286121351838373,
+   "Institutional resources": 0.031110947445405223,
+   "Student body & selectivity": 0.09164660325872082,
+   "Size & location": 0.06141646472361109
+  },
+  "Earnings head": {
+   "Field of study": 0.19362989063989655,
+   "Credential level": 0.033026235004065624,
+   "Field x credential benchmark": 0.41057022004207677,
+   "Program size & delivery": 0.019042040804382095,
+   "Control & institution type": 0.014285825984075039,
+   "Borrowing & cost": 0.029670002027431617,
+   "Institutional resources": 0.05958380315066416,
+   "Student body & selectivity": 0.13001316363583892,
+   "Size & location": 0.11017881871156926
+  }
+ },
+ "shap_top_raw_risk": {
+  "pe_ratio_fc": 0.179,
+  "pe_risk_fc": 0.1426,
+  "PCTFLOAN": 0.0658,
+  "pe_earn_f": 0.0592,
+  "log_completers": 0.0527,
+  "pe_debt_f": 0.0508,
+  "log_MD_FAMINC": 0.0375,
+  "CONTROL": 0.0286,
+  "pe_debt_fc": 0.027,
+  "CRED": 0.0229,
+  "log_AVGFACSAL": 0.0229,
+  "log_TUITFTE": 0.0211
+ },
+ "shap_top_raw_debt": {
+  "pe_debt_fc": 0.2457,
+  "PCTFLOAN": 0.0847,
+  "CRED": 0.0758,
+  "pe_ratio_fc": 0.0742,
+  "log_TUITIONFEE_IN": 0.0467,
+  "pe_risk_fc": 0.033,
+  "log_TUITFTE": 0.0321,
+  "pe_earn_fc": 0.0261
+ },
+ "shap_top_raw_earnings": {
+  "pe_earn_fc": 0.3321,
+  "pe_earn_f": 0.1434,
+  "log_AVGFACSAL": 0.0455,
+  "pe_debt_fc": 0.0419,
+  "CRED": 0.033,
+  "log_MD_FAMINC": 0.0297,
+  "PCTPELL": 0.0272,
+  "CIP2": 0.0271
+ },
+ "shap_signed_cred": {
+  "Associate's Degree": -0.014823135232747236,
+  "Bachelor's Degree": 0.012989426906161684,
+  "Doctoral Degree": 0.05882168707778756,
+  "First Professional Degree": -0.05071034594279102,
+  "Graduate/Professional Certificate": -0.002884204151329816,
+  "Master's Degree": 0.0737566889931233,
+  "Undergraduate Certificate or Diploma": -0.2125088581276248
+ },
+ "pctfloan_effect": [
+  -0.684,
+  -0.209,
+  -0.003,
+  0.167,
+  0.356
+ ],
+ "permutation": {
+  "base_ap": 0.7997084007100465,
+  "base_r2": 0.7386119765020829,
+  "drops": {
+   "Field of study (CIP)": {
+    "ap_drop": 0.33345180144533026,
+    "r2_drop": 0.5747667579614772
+   },
+   "Credential level": {
+    "ap_drop": 0.337485298727845,
+    "r2_drop": 0.5870188591715649
+   },
+   "Program size & delivery": {
+    "ap_drop": 0.007882784165575196,
+    "r2_drop": 0.01218900735537994
+   },
+   "Control & institution type": {
+    "ap_drop": 0.0032992296823192526,
+    "r2_drop": 0.007803349090729365
+   },
+   "Borrowing & cost": {
+    "ap_drop": 0.06998675403079269,
+    "r2_drop": 0.13644269093259895
+   },
+   "Institutional resources": {
+    "ap_drop": 0.006647707820562861,
+    "r2_drop": 0.019288432689058926
+   },
+   "Student body & selectivity": {
+    "ap_drop": 0.025133944474963903,
+    "r2_drop": 0.046759157742949954
+   },
+   "Size & location": {
+    "ap_drop": 0.025996926517708463,
+    "r2_drop": 0.027837622392732315
+   },
+   "Field + credential together": {
+    "ap_drop": 0.5380249348754464,
+    "r2_drop": 1.2871834455582893
+   }
+  }
+ },
+ "app": {
+  "rows": 223587,
+  "crossfit_rows": 58693,
+  "final_rows": 164894,
+  "crossfit_r2": 0.7495507104014456,
+  "crossfit_ap": 0.8087213073972173
+ },
+ "demographic_flag_shap_share": {
+  "clf": {
+   "HBCU": 0.0028022517487483745,
+   "WOMENONLY": 0.0
+  },
+  "debt": {
+   "HBCU": 0.001525214426717705,
+   "WOMENONLY": 4.695496977253584e-05
+  },
+  "earn": {
+   "HBCU": 0.0001731991151405029,
+   "WOMENONLY": 0.0
+  }
+ }
+}

@@ -1,0 +1,10 @@
+# exact versions: models/bundle.joblib only loads reliably with the scikit-learn that saved it
+numpy==2.5.5
+pandas==3.1.2
+scikit-learn==1.9.1
+shap==0.54.1
+matplotlib==3.11.2
+streamlit==1.68.0
+plotly==7.2.0
+pyarrow==26.0.1
+joblib==1.6.0
